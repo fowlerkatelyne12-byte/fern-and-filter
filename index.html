@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fern &amp; Filter — Small-batch coffee roasters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f4efe4;
+    --ink: #1f2a22;
+    --moss: #3c5a3a;
+    --moss-dark: #24391f;
+    --clay: #c8623a;
+    --butter: #e9c46a;
+    --line: rgba(31, 42, 34, .16);
+    --serif: "Fraunces", Georgia, "Times New Roman", serif;
+    --sans: "Work Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; }
+
+  .wrap { width: min(1160px, 92vw); margin-inline: auto; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(244, 239, 228, .88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 1.35rem; font-weight: 600; text-decoration: none; letter-spacing: -.02em; }
+  .logo-mark { width: 34px; height: 34px; border-radius: 50%; background: var(--moss); display: grid; place-items: center; color: var(--cream); font-size: .9rem; }
+  nav { display: flex; gap: 30px; font-size: .95rem; }
+  nav a { text-decoration: none; opacity: .75; transition: opacity .2s; }
+  nav a:hover { opacity: 1; }
+  .btn {
+    display: inline-block; border: 0; cursor: pointer; text-decoration: none;
+    font: inherit; font-weight: 600; padding: 12px 22px; border-radius: 999px;
+    transition: transform .15s, background .2s;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-clay { background: var(--clay); color: #fff8ee; }
+  .btn-clay:hover { background: #b4542e; }
+  .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+
+  /* Hero */
+  .hero { padding: 84px 0 72px; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 64px; align-items: center; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: .8rem; letter-spacing: .14em; text-transform: uppercase;
+    font-weight: 600; color: var(--moss);
+    margin-bottom: 22px;
+  }
+  .eyebrow::before { content: ""; width: 26px; height: 2px; background: var(--clay); }
+  h1 {
+    font-family: var(--serif); font-weight: 500;
+    font-size: clamp(2.6rem, 5.4vw, 4.6rem);
+    line-height: 1.02; letter-spacing: -.025em;
+    margin-bottom: 24px;
+  }
+  h1 em { font-style: italic; color: var(--clay); }
+  .lede { font-size: 1.12rem; max-width: 46ch; opacity: .82; margin-bottom: 34px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero-note { margin-top: 34px; display: flex; gap: 28px; font-size: .88rem; opacity: .7; }
+  .hero-note strong { display: block; font-family: var(--serif); font-size: 1.5rem; font-weight: 600; opacity: 1; color: var(--ink); line-height: 1.1; }
+
+  .hero-art {
+    position: relative; aspect-ratio: 4 / 5;
+    border-radius: 220px 220px 28px 28px;
+    background:
+      radial-gradient(circle at 70% 22%, rgba(233, 196, 106, .85) 0 18%, transparent 19%),
+      radial-gradient(circle at 30% 60%, rgba(60, 90, 58, .9) 0 34%, transparent 35%),
+      linear-gradient(160deg, #2f4a2c, #1d2e1b);
+    overflow: hidden;
+    box-shadow: 0 30px 60px -30px rgba(31, 42, 34, .5);
+  }
+  .hero-art .cup {
+    position: absolute; left: 50%; bottom: 12%; transform: translateX(-50%);
+    width: 58%; aspect-ratio: 1 / .86;
+    background: var(--cream);
+    border-radius: 14px 14px 46% 46% / 14px 14px 60% 60%;
+  }
+  .hero-art .cup::before {
+    content: ""; position: absolute; inset: 12% 14% 40%;
+    border-radius: 50%; background: #5b3a24;
+    box-shadow: inset 0 6px 0 rgba(255,255,255,.12);
+  }
+  .hero-art .steam {
+    position: absolute; left: 50%; bottom: 52%; width: 4px; height: 74px;
+    background: linear-gradient(to top, rgba(244,239,228,.85), transparent);
+    border-radius: 99px;
+    animation: steam 3.2s ease-in-out infinite;
+  }
+  .hero-art .steam.s2 { margin-left: -28px; height: 54px; animation-delay: -1.1s; }
+  .hero-art .steam.s3 { margin-left: 28px; height: 62px; animation-delay: -2.1s; }
+  @keyframes steam {
+    0%, 100% { transform: translateY(0) scaleY(1); opacity: .55; }
+    50% { transform: translateY(-14px) scaleY(1.15); opacity: .95; }
+  }
+  .sticker {
+    position: absolute; top: 7%; left: 6%; z-index: 2;
+    background: var(--butter); color: var(--ink);
+    font-family: var(--serif); font-size: .95rem; font-weight: 600;
+    padding: 14px 20px; border-radius: 999px;
+    transform: rotate(-6deg); box-shadow: 0 10px 20px -12px rgba(0,0,0,.4);
+  }
+
+  /* Ticker */
+  .ticker {
+    background: var(--ink); color: var(--cream);
+    padding: 16px 0; overflow: hidden; white-space: nowrap;
+    font-family: var(--serif); font-style: italic; font-size: 1.1rem;
+  }
+  .ticker-track { display: inline-flex; gap: 48px; animation: slide 26s linear infinite; padding-left: 48px; }
+  .ticker span::after { content: "✳"; margin-left: 48px; color: var(--butter); font-style: normal; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  /* Menu */
+  section { padding: 96px 0; }
+  .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 48px; flex-wrap: wrap; }
+  h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(2rem, 3.6vw, 2.9rem); letter-spacing: -.02em; line-height: 1.08; }
+  .sec-head p { max-width: 40ch; opacity: .72; }
+  .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .card {
+    background: #fbf8f1; border: 1px solid var(--line);
+    border-radius: 20px; padding: 28px;
+    display: flex; flex-direction: column; gap: 12px;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 22px 34px -24px rgba(31,42,34,.45); }
+  .card .tag { align-self: flex-start; font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; padding: 5px 11px; border-radius: 999px; background: rgba(60,90,58,.12); color: var(--moss-dark); }
+  .card .tag.clay { background: rgba(200,98,58,.14); color: #9c4623; }
+  .card h3 { font-family: var(--serif); font-size: 1.45rem; font-weight: 600; letter-spacing: -.01em; }
+  .card p { font-size: .95rem; opacity: .76; flex: 1; }
+  .card .price { display: flex; justify-content: space-between; align-items: center; font-family: var(--serif); font-size: 1.15rem; font-weight: 600; padding-top: 12px; border-top: 1px dashed var(--line); }
+  .card .price small { font-family: var(--sans); font-weight: 400; opacity: .6; font-size: .8rem; }
+
+  /* Story */
+  .story { background: var(--moss); color: var(--cream); border-radius: 36px; padding: 72px; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .story .eyebrow { color: var(--butter); }
+  .story .eyebrow::before { background: var(--butter); }
+  .story h2 { margin-bottom: 20px; }
+  .story p { opacity: .85; margin-bottom: 16px; }
+  .steps { display: grid; gap: 14px; }
+  .step { display: flex; gap: 18px; padding: 20px 22px; background: rgba(244,239,228,.08); border: 1px solid rgba(244,239,228,.18); border-radius: 18px; }
+  .step b { font-family: var(--serif); font-size: 1.7rem; font-weight: 500; color: var(--butter); line-height: 1; }
+  .step h4 { font-size: 1rem; font-weight: 600; margin-bottom: 2px; }
+  .step p { font-size: .9rem; margin: 0; }
+
+  /* Visit */
+  .visit-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 28px; }
+  .panel { border-radius: 24px; padding: 40px; }
+  .panel.dark { background: var(--moss-dark); color: var(--cream); }
+  .panel.outline { border: 1px solid var(--line); background: #fbf8f1; }
+  .hours { list-style: none; margin-top: 24px; display: grid; gap: 0; }
+  .hours li { display: flex; justify-content: space-between; padding: 13px 0; border-bottom: 1px solid rgba(244,239,228,.15); font-size: .98rem; }
+  .hours li:last-child { border-bottom: 0; }
+  .hours li span:last-child { opacity: .75; }
+  .visit h3 { font-family: var(--serif); font-size: 1.7rem; font-weight: 500; margin-bottom: 8px; }
+  .contact-line { display: flex; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: .98rem; }
+  .contact-line:last-of-type { border-bottom: 0; }
+  .contact-line b { min-width: 84px; font-weight: 600; }
+
+  /* Footer */
+  footer { border-top: 1px solid var(--line); padding: 40px 0 56px; }
+  .foot { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; font-size: .9rem; opacity: .75; }
+  .foot a { text-decoration: none; }
+  .foot a:hover { text-decoration: underline; }
+
+  @media (max-width: 900px) {
+    .hero-grid, .story, .visit-grid { grid-template-columns: 1fr; }
+    .hero { padding-top: 52px; }
+    .hero-art { max-width: 420px; margin-inline: auto; width: 100%; }
+    .menu-grid { grid-template-columns: 1fr; }
+    .story { padding: 44px 28px; border-radius: 26px; }
+    nav { display: none; }
+    section { padding: 68px 0; }
+    .panel { padding: 28px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top"><span class="logo-mark">✳︎</span> Fern &amp; Filter</a>
+    <nav>
+      <a href="#menu">Menu</a>
+      <a href="#story">Our story</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <a class="btn btn-clay" href="#visit">Find us</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Small-batch roastery · Portland</span>
+        <h1>Good coffee, <em>slowly</em> made.</h1>
+        <p class="lede">We roast ten kilos at a time in our back room, then pour it into your cup the same week. No rush, no shortcuts, just a really good cup.</p>
+        <div class="actions">
+          <a class="btn btn-clay" href="#menu">See the menu</a>
+          <a class="btn btn-ghost" href="#story">How we roast</a>
+        </div>
+        <div class="hero-note">
+          <div><strong>10 kg</strong>per roast batch</div>
+          <div><strong>6</strong>single-origin beans</div>
+          <div><strong>7 days</strong>from roast to cup</div>
+        </div>
+      </div>
+      <div class="hero-art" role="img" aria-label="An illustrated cup of coffee with rising steam">
+        <span class="sticker">Fresh roast Tuesdays</span>
+        <span class="steam s2"></span>
+        <span class="steam s3"></span>
+        <span class="steam"></span>
+        <div class="cup"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Single origin</span><span>Roasted in-house</span><span>Plant-based milk at no charge</span><span>Bring your own cup</span>
+      <span>Single origin</span><span>Roasted in-house</span><span>Plant-based milk at no charge</span><span>Bring your own cup</span>
+    </div>
+  </div>
+
+  <section id="menu">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">This week's pour</span>
+          <h2>Three beans on the bar.</h2>
+        </div>
+        <p>The list changes with the season. Ask the barista for a taste before you choose.</p>
+      </div>
+      <div class="menu-grid">
+        <article class="card">
+          <span class="tag">Washed · Ethiopia</span>
+          <h3>Guji Highlands</h3>
+          <p>Bright and tea-like. Notes of jasmine, peach and a clean honey finish.</p>
+          <div class="price">Filter <small>4.50</small></div>
+        </article>
+        <article class="card">
+          <span class="tag clay">Natural · Colombia</span>
+          <h3>Huila Reserve</h3>
+          <p>Sweet and round. Ripe strawberry, cocoa nib and brown sugar. Great as espresso.</p>
+          <div class="price">Espresso <small>3.80</small></div>
+        </article>
+        <article class="card">
+          <span class="tag">Honey · Brazil</span>
+          <h3>Serra Doce</h3>
+          <p>Soft and nutty. Hazelnut, milk chocolate and orange peel. Our house latte bean.</p>
+          <div class="price">Latte <small>5.20</small></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="story">
+    <div class="wrap">
+      <div class="story">
+        <div>
+          <span class="eyebrow">Our story</span>
+          <h2>From one green bag to your morning cup.</h2>
+          <p>Fern &amp; Filter started on a two-kilo sample roaster in a garage. Today we still know every farmer we buy from, and we still roast by ear as much as by probe.</p>
+          <p>Every bag is stamped with the roast date. If a bag is older than seven days, it goes to the community kitchen down the street.</p>
+        </div>
+        <div class="steps">
+          <div class="step"><b>01</b><div><h4>Sourced close</h4><p>Direct trade lots from six farms we visit every year.</p></div></div>
+          <div class="step"><b>02</b><div><h4>Roasted small</h4><p>Ten-kilo batches on Tuesdays and Fridays, never before.</p></div></div>
+          <div class="step"><b>03</b><div><h4>Poured fresh</h4><p>Rested five days, then served until the bag runs out.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit" class="visit">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Come say hi</span>
+          <h2>On the corner of Maple &amp; 9th.</h2>
+        </div>
+      </div>
+      <div class="visit-grid">
+        <div class="panel outline">
+          <h3>Fern &amp; Filter Café</h3>
+          <p style="opacity:.75">A small room, a big counter, and a bench outside for sunny days.</p>
+          <div class="contact-line"><b>Address</b><span>412 Maple Street, Portland, OR</span></div>
+          <div class="contact-line"><b>Phone</b><span>(503) 555-0142</span></div>
+          <div class="contact-line"><b>Email</b><span>hello@fernandfilter.example</span></div>
+          <div class="contact-line"><b>Notes</b><span>Dogs welcome on the bench. Decaf always on.</span></div>
+        </div>
+        <div class="panel dark">
+          <h3>Opening hours</h3>
+          <p style="opacity:.75">Roasting happens on Tuesdays and Fridays — come watch through the glass.</p>
+          <ul class="hours">
+            <li><span>Monday – Friday</span><span>7:00 – 17:00</span></li>
+            <li><span>Saturday</span><span>8:00 – 18:00</span></li>
+            <li><span>Sunday</span><span>8:00 – 15:00</span></li>
+            <li><span>Public holidays</span><span>Closed</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>© 2026 Fern &amp; Filter Roasters. A mock website for a made-up café.</div>
+    <div><a href="#top">Back to top ↑</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
